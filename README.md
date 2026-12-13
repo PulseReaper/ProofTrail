@@ -388,3 +388,7 @@ For local frontend development, copy `frontend/.env.example` to `frontend/.env.l
 ## Included source and validation scope
 
 The ZIP contains complete editable infrastructure, backend, frontend, deployment, cleanup, tests, documentation, and sample-project source. Local checks cover Python compilation, 19 backend/security tests, shell syntax, SAM linting and dependency packaging, clean frontend dependency installation and type-check/build, three real Chromium ALTCHA tests against the actual Python verifier, responsive support states, and sample-project behavior. Account-specific IAM permissions, service quotas, Bedrock entitlements, live Cognito email delivery and trigger behavior, live custom-provider responses and model compatibility, CodeBuild execution, and CloudFront rollout can only be exercised with the deployed services and provider account.
+
+## Demo mode note
+
+For hackathon judging, the ALTCHA sign-in CAPTCHA is switched off (`backend/pre_authentication/app.py` passes every sign-in through, and the frontend no longer waits for the widget), because proof-of-work was too slow on phones. To turn it back on, restore the original pre-authentication handler from git history and redeploy.

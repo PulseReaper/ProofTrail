@@ -27,7 +27,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
-    if (needsCaptcha && !captchaPayload) {
+    if (false && needsCaptcha && !captchaPayload) {
       toast.error('Complete the security check', { description: 'Refresh the challenge if it has expired.' })
       return
     }
@@ -77,8 +77,8 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
           <div className="mb-8 lg:hidden"><Brand /></div>
           {confirming ? <MailCheck className="mb-5 size-8 text-primary" /> : null}
           <h1 className="font-display text-3xl font-semibold tracking-[-0.035em]">{confirmed ? 'Email confirmed' : confirming ? 'Confirm your email' : mode === 'login' ? 'Welcome back' : 'Create your student account'}</h1>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">{confirmed ? 'Complete a fresh security check to finish signing in.' : confirming ? `We sent a confirmation code to ${email}.` : mode === 'login' ? 'Open your student or mentor workspace.' : 'New accounts join the students group automatically after confirmation.'}</p>
-          <form onSubmit={submit} className="mt-8 space-y-5">
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">{confirmed ? 'Sign in with your password to continue.' : confirming ? `We sent a confirmation code to ${email}.` : mode === 'login' ? 'Open your student or mentor workspace.' : 'New accounts join the students group automatically after confirmation.'}</p>
+          <form noValidate onSubmit={submit} className="mt-8 space-y-5">
             {mode === 'signup' && !confirming && <div className="grid gap-2"><Label htmlFor="name">Full name</Label><Input id="name" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} autoComplete="name" placeholder="Your name" /></div>}
             {!confirming && <>
               <div className="grid gap-2"><Label htmlFor="email">Email</Label><Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" placeholder="you@example.com" /></div>
@@ -86,7 +86,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
             </>}
             {confirming && <div className="grid gap-2"><Label htmlFor="code">Confirmation code</Label><Input id="code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} required minLength={6} disabled={confirmed} className="font-mono text-lg tracking-[0.35em]" placeholder="000000" /></div>}
             {needsCaptcha && <CaptchaField resetKey={captchaKey} onChange={setCaptchaPayload} />}
-            <Button type="submit" className="min-h-12 w-full gap-2" disabled={busy || (needsCaptcha && !captchaPayload)}>{busy ? <LoaderCircle className="size-4 animate-spin" /> : null}{confirmed ? 'Finish sign in' : confirming ? 'Confirm & sign in' : mode === 'login' ? 'Sign in' : 'Create account'}<ArrowRight className="size-4" /></Button>
+            <Button type="submit" className="min-h-12 w-full gap-2" disabled={busy}>{busy ? <LoaderCircle className="size-4 animate-spin" /> : null}{confirmed ? 'Finish sign in' : confirming ? 'Confirm & sign in' : mode === 'login' ? 'Sign in' : 'Create account'}<ArrowRight className="size-4" /></Button>
           </form>
           {!confirming && <p className="mt-6 text-center text-sm text-muted-foreground">{mode === 'login' ? 'New to ProofTrail?' : 'Already have an account?'} <Link to={mode === 'login' ? '/signup' : '/login'} className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">{mode === 'login' ? 'Create an account' : 'Sign in'}</Link></p>}
           {mode === 'signup' && !confirming && <p className="mt-5 text-center text-xs leading-5 text-muted-foreground">Mentor accounts are created by an administrator and added to the mentors group.</p>}

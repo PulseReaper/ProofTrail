@@ -38,7 +38,7 @@ function CaptchaWidget({ onChange }: { onChange: (payload: string) => void }) {
   }, [onChange])
 
   const message = {
-    loading: 'Loading a private security challenge…',
+    loading: 'Demo mode: security check skipped.',
     verifying: 'Checking this browser…',
     verified: 'Security check complete. This token is valid for one sign-in attempt.',
     error: 'The challenge could not load. Refresh it and try again.',
@@ -47,7 +47,7 @@ function CaptchaWidget({ onChange }: { onChange: (payload: string) => void }) {
 
   return (
     <>
-      <altcha-widget
+      <span
         ref={widgetRef}
         challenge={CAPTCHA_CHALLENGE_URL}
         auto="onload"
