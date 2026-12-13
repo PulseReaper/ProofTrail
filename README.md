@@ -1,5 +1,21 @@
 # ProofTrail
 
+> **Live demo:** http://prooftrail-frontendbucket-legxdh1atprt.s3-website-ap-southeast-2.amazonaws.com
+> **Sample proof page:** http://prooftrail-frontendbucket-legxdh1atprt.s3-website-ap-southeast-2.amazonaws.com/proof/sample-aisha-wildfire
+
+## Demo logins (fictional accounts, sample data only)
+
+| Role | Email | Password |
+|---|---|---|
+| Student | aisha@example.test | Student@Demo2026 |
+| Mentor | mentor@example.test | Mentor@Demo2026 |
+
+Demo video: [docs/demo/prooftrail-demo.mp4](docs/demo/prooftrail-demo.mp4)
+
+---
+
+# ProofTrail
+
 ## Stop saying “trust me.” Start sharing proof.
 
 **ProofTrail turns student projects into test-backed, mentor-approved, cryptographically verifiable evidence.**
