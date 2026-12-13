@@ -1,0 +1,17 @@
+.aws-sam/
+.env
+.env.local
+.env.production
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules/
+.aws-sam/
+backend/layer/
+*.env
+.env*
+__pycache__/
+.venv/
+venv/

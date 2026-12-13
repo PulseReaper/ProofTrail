@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cosmic orange and black, with violet used only as a minor accent. */
+    --paper: 0.97 0.018 75;
+    --ink: 0.19 0.025 45;
+    --orange-500: 0.75 0.18 58;
+    --orange-600: 0.63 0.18 50;
+    --violet-500: 0.62 0.21 295;
+    --space-950: 0.14 0.015 280;
+    --space-900: 0.18 0.018 280;
+    --space-800: 0.23 0.025 280;
+    --slate-500: 0.47 0.025 55;
+    --red-600: 0.55 0.21 25;
+    --red-400: 0.7 0.17 25;
+
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: 0.99 0.009 75;
+    --card-foreground: var(--ink);
+    --popover: var(--card);
+    --popover-foreground: var(--ink);
+    --primary: var(--orange-600);
+    --primary-foreground: 0.16 0.02 45;
+    --secondary: 0.92 0.035 65;
+    --secondary-foreground: var(--ink);
+    --muted: 0.93 0.025 65;
+    --muted-foreground: var(--slate-500);
+    --accent: 0.91 0.055 55;
+    --accent-foreground: var(--ink);
+    --destructive: var(--red-600);
+    --destructive-foreground: 0.99 0.005 25;
+    --border: 0.85 0.035 55;
+    --input: 0.79 0.04 50;
+    --ring: var(--orange-600);
+    --radius: 0.9rem;
+    --proof-orange: oklch(var(--orange-500));
+    --sidebar-background: var(--paper);
+    --sidebar-foreground: var(--ink);
+    --sidebar-primary: var(--orange-600);
+    --sidebar-primary-foreground: 0.16 0.02 45;
+    --sidebar-accent: 0.92 0.035 65;
+    --sidebar-accent-foreground: var(--ink);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+  }
+
+  .dark {
+    --background: var(--space-950);
+    --foreground: 0.96 0.012 75;
+    --card: var(--space-900);
+    --card-foreground: 0.96 0.012 75;
+    --popover: var(--space-900);
+    --popover-foreground: 0.96 0.012 75;
+    --primary: var(--orange-500);
+    --primary-foreground: var(--space-950);
+    --secondary: var(--space-800);
+    --secondary-foreground: 0.96 0.012 75;
+    --muted: 0.22 0.018 280;
+    --muted-foreground: 0.7 0.025 60;
+    --accent: 0.25 0.04 295;
+    --accent-foreground: 0.96 0.012 75;
+    --destructive: var(--red-400);
+    --destructive-foreground: 0.21 0.03 25;
+    --border: 0.29 0.03 45;
+    --input: 0.34 0.025 45;
+    --ring: var(--orange-500);
+    --sidebar-background: var(--space-950);
+    --sidebar-foreground: 0.96 0.012 75;
+    --sidebar-primary: var(--orange-500);
+    --sidebar-primary-foreground: var(--space-950);
+    --sidebar-accent: var(--space-800);
+    --sidebar-accent-foreground: 0.96 0.012 75;
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
+  }
+
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-width: 320px;
+    font-family: 'Inter Variable', Inter, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  button, a, input, textarea, select, summary { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background; }
+  button, [role='button'], summary, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  ::selection { background: oklch(var(--orange-500)); color: oklch(var(--space-950)); }
+}
+
+@layer components {
+  .cosmic-hero {
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 88% 12%, oklch(var(--orange-500) / 0.12), transparent 37%),
+      radial-gradient(ellipse at 57% -10%, oklch(var(--violet-500) / 0.09), transparent 27%);
+  }
+  .cosmic-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 44rem;
+    height: 20rem;
+    right: -9rem;
+    top: -6rem;
+    border-radius: 9999px;
+    background: oklch(var(--orange-500) / 0.15);
+    filter: blur(100px);
+    transform: rotate(-18deg);
+    pointer-events: none;
+  }
+  .cosmic-hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 19rem;
+    height: 19rem;
+    left: 41%;
+    top: -10rem;
+    border-radius: 9999px;
+    background: oklch(var(--violet-500) / 0.13);
+    filter: blur(95px);
+    pointer-events: none;
+  }
+  .star-field {
+    background-image:
+      radial-gradient(oklch(var(--foreground) / 0.38) 0.7px, transparent 0.9px),
+      radial-gradient(oklch(var(--orange-500) / 0.5) 0.8px, transparent 1px),
+      radial-gradient(oklch(var(--foreground) / 0.2) 0.6px, transparent 0.8px);
+    background-position: 0 0, 31px 47px, 11px 19px;
+    background-size: 89px 89px, 137px 137px, 53px 53px;
+    mask-image: linear-gradient(to bottom, black, transparent 94%);
+    animation: star-drift 28s linear infinite;
+  }
+  .orbital-map {
+    position: absolute;
+    width: 54rem;
+    height: 54rem;
+    right: -19rem;
+    top: -12rem;
+    border: 1px solid oklch(var(--orange-500) / 0.2);
+    border-radius: 50%;
+    transform: rotate(-19deg) scaleY(0.46);
+    pointer-events: none;
+  }
+  .orbital-map::before {
+    content: '';
+    position: absolute;
+    inset: 5rem;
+    border: 1px solid oklch(var(--violet-500) / 0.25);
+    border-radius: 50%;
+  }
+  .orbital-map::after {
+    content: '';
+    position: absolute;
+    width: 0.65rem;
+    height: 0.65rem;
+    left: 8%;
+    top: 48%;
+    border-radius: 50%;
+    background: oklch(var(--orange-500));
+    box-shadow: 0 0 24px oklch(var(--orange-500) / 0.9);
+  }
+  .proof-frame {
+    box-shadow: 0 28px 90px oklch(var(--space-950) / 0.22), 0 0 0 1px oklch(var(--orange-500) / 0.08);
+    background-image: linear-gradient(145deg, oklch(var(--card) / 0.96), oklch(var(--muted) / 0.45));
+    backdrop-filter: blur(18px);
+  }
+  .dark .proof-frame {
+    box-shadow: 0 30px 100px oklch(0 0 0 / 0.65), 0 0 60px oklch(var(--orange-500) / 0.08);
+  }
+  .signal-line {
+    background: linear-gradient(90deg, oklch(var(--orange-500)), oklch(var(--orange-500) / 0.15) 72%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: proof-marquee 26s linear infinite;
+  }
+  .certificate { box-shadow: 0 20px 60px oklch(var(--space-950) / 0.18); }
+  @keyframes star-drift {
+    to { background-position: 89px 89px, 168px 184px, 64px 72px; }
+  }
+  @keyframes proof-marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .star-field, .marquee-track { animation: none !important; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  .no-print { display: none !important; }
+  html, body { background: white !important; color: #1d1712 !important; font-size: 11pt; }
+  .certificate { box-shadow: none !important; }
+  article, section { break-inside: avoid; }
+  a { text-decoration: none !important; }
+}

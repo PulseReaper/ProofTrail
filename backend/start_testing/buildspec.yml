@@ -1,0 +1,59 @@
+version: 0.2
+env:
+  shell: bash
+phases:
+  pre_build:
+    commands:
+      - echo "ProofTrail isolated test run for ${SUBMISSION_ID}"
+      - mkdir -p /tmp/prooftrail
+      - |
+        python3 - <<'PY'
+        import json, os
+        from pathlib import Path
+        root = Path.cwd()
+        skipped = {'.git', 'node_modules', 'dist', 'build', '.venv', 'venv', '__pycache__', '.next', 'coverage'}
+        files = []
+        for current, directories, names in os.walk(root):
+            directories[:] = sorted(name for name in directories if name not in skipped)
+            for name in sorted(names):
+                path = Path(current) / name
+                try:
+                    if path.stat().st_size <= 50_000_000:
+                        files.append(str(path.relative_to(root)))
+                except OSError:
+                    continue
+                if len(files) >= 300:
+                    break
+            if len(files) >= 300:
+                break
+        candidates = [p for p in root.glob('*') if p.is_file() and p.name.lower().startswith('readme')]
+        readme = candidates[0].read_text(encoding='utf-8', errors='replace')[:20000] if candidates else 'README not found.'
+        Path('/tmp/prooftrail/context.json').write_text(json.dumps({'fileTree': files, 'readme': readme}), encoding='utf-8')
+        PY
+  build:
+    commands:
+      - |
+        bash -c '
+          set -o pipefail
+          {
+            echo "Source directory: $(pwd)"
+            echo "Test command: ${TEST_COMMAND}"
+            echo "Started: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            eval "${TEST_COMMAND}"
+          } 2>&1 | tee /tmp/prooftrail/test.log
+          test_exit=${PIPESTATUS[0]}
+          echo "${test_exit}" > /tmp/prooftrail/test.exit
+          echo "Test exit code: ${test_exit}"
+          exit "${test_exit}"
+        '
+  post_build:
+    commands:
+      - |
+        test_exit=1
+        if [ -f /tmp/prooftrail/test.exit ]; then test_exit=$(cat /tmp/prooftrail/test.exit); fi
+        if [ ! -f /tmp/prooftrail/test.log ]; then echo 'Test command did not produce a log.' > /tmp/prooftrail/test.log; fi
+        if [ ! -f /tmp/prooftrail/context.json ]; then echo '{"fileTree":[],"readme":"Context unavailable"}' > /tmp/prooftrail/context.json; fi
+        aws s3 cp /tmp/prooftrail/test.log "s3://${LOG_BUCKET}/logs/${SUBMISSION_ID}/test.log" --only-show-errors
+        aws s3 cp /tmp/prooftrail/context.json "s3://${LOG_BUCKET}/logs/${SUBMISSION_ID}/context.json" --only-show-errors
+        echo "Evidence uploaded. Final test exit code: ${test_exit}"
+        exit "${test_exit}"

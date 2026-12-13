@@ -1,0 +1,15 @@
+Scene 1: Hello! This is ProofTrail, our AWS CodeQuest entry for Track One, Proof of Skill. Today, recruiters cannot easily trust a student's project. ProofTrail turns a project into evidence: tested in a safe sandbox, reviewed by a real mentor, and signed so anyone can verify it.
+
+Scene 2: Meet Aarav, a student. He signs in with Amazon Cognito and submits his Wildfire early-warning scoring project as a zip file, which goes straight into private S3 storage. He adds a short description and the test command: python pytest.
+
+Scene 3: When he submits, API Gateway and Lambda start an isolated CodeBuild sandbox. It has no IAM permissions, a restricted network, and a hard ten minute time limit. EventBridge updates the status when the run finishes, so the student sees the evidence trail move forward live.
+
+Scene 4: Now the mentor, Doctor Meera Iyer. Her review queue shows projects whose tests have finished.
+
+Scene 5: She opens Aarav's submission. All five tests passed, and the real sandbox log is right here. An AI model drafts a short summary, clearly labelled: A I draft, mentor reviewed. It is reading assistance only. It is never a score or the final verdict.
+
+Scene 6: Meera writes a specific review comment, and approves. Lambda then signs the proof payload using an AWS KMS E C C key, so the decision is cryptographically tied to this exact project and these exact results.
+
+Scene 7: And here is the public proof page, served through CloudFront. It shows the verified badge, the test evidence, the mentor sign-off, and a Q R code. Anyone can scan it and re-verify the signature. If even one byte changes, it shows tampered.
+
+Scene 8: ProofTrail runs on Cognito, API Gateway, Lambda, DynamoDB, S3, CodeBuild, EventBridge, KMS and CloudFront, all on made-up sample data. Real skills, real review, verifiable proof. Thank you!
