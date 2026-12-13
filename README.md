@@ -1,6 +1,7 @@
 # ProofTrail
 
-> **Live demo:** http://prooftrail-frontendbucket-legxdh1atprt.s3-website-ap-southeast-2.amazonaws.com
+> **Live demo (HTTPS, works on phones):** https://3406ro8s1c.execute-api.ap-southeast-2.amazonaws.com
+> **Live demo (HTTP, S3):** http://prooftrail-frontendbucket-legxdh1atprt.s3-website-ap-southeast-2.amazonaws.com
 > **Sample proof page:** http://prooftrail-frontendbucket-legxdh1atprt.s3-website-ap-southeast-2.amazonaws.com/proof/sample-aisha-wildfire
 
 ## Demo logins (fictional accounts, sample data only)
